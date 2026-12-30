@@ -43,7 +43,7 @@ a,button{transition:color .18s,background-color .18s,transform .24s,box-shadow .
 .social{gap:11px}
 .social a{width:34px;height:40px}
 .social .i{width:24px;height:24px}
-.store{font-size:clamp(14px,1.02vw,17px);padding:.86em 1.53em .83em;box-shadow:none;gap:.42em}
+.store{font-size:clamp(14px,1.02vw,17px);padding:.86em 1.53em .83em;box-shadow:none;gap:.42em;white-space:nowrap;min-height:44px;letter-spacing:.025em}
 .store .i{width:1.25em;height:1.25em}
 .hero{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(550px,48vw,1020px);background:#fbf0df;overflow:hidden}
 .scene,.scene img,.breeze,.scene:after{position:absolute;inset:0;width:100%;height:100%}
@@ -63,11 +63,12 @@ h1 em{color:var(--red);font-style:normal;font-size:1.08em}
 .twinkle svg+svg{top:.4em;left:.33em;width:.19em;height:.26em}
 .hero p{font-size:clamp(16px,1.31vw,25px);line-height:2.02;font-weight:600;letter-spacing:.07em;color:#513622}
 .actions{display:flex;justify-content:flex-start;gap:clamp(23px,2.45vw,52px);margin-top:clamp(25px,2.3vw,53px)}
-.primary{font-size:clamp(17px,1.33vw,24px);padding:.91em 1.84em .91em 1.54em}
+.download{display:block;flex:none;border-radius:9px}
+.download img{width:auto;height:clamp(50px,4.2vw,72px);object-fit:contain}
 .play{border-radius:50%;background:var(--milk);height:1.62em;width:1.62em;color:var(--red);flex-shrink:0}
 .play .i{width:53%;height:53%}
-.more{gap:11px;font-size:clamp(14px,1.12vw,19px);font-weight:700;letter-spacing:.045em;color:#5b3726}
-.more .i{border-radius:50%;border:1px solid #93684b;padding:3px;transform:rotate(90deg);height:1.57em;width:1.57em}
+.more{min-height:44px;gap:10px;font-size:clamp(15px,1.15vw,20px);font-weight:700;letter-spacing:.045em;color:#5b3726;white-space:nowrap}
+.more .play{width:2em;height:2em;background:var(--red);color:var(--milk)}
 .wave{display:block;position:absolute;width:100%;height:clamp(34px,4vw,88px);bottom:-1px;left:0;fill:var(--paper);pointer-events:none}
 .tie{height:clamp(42px,5vw,105px);margin-top:clamp(-58px,-2.7vw,-23px);position:relative;color:#ad3524;pointer-events:none}
 .tie>svg{position:absolute;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5}
@@ -148,7 +149,8 @@ p{letter-spacing:.055em;color:var(--body);line-height:2.1}
 .app-info p{font-size:15px;line-height:1.8}
 .availability{padding:12px 0 12px 6%;border-left:1px solid #d7b997;margin-left:2%}
 .availability strong{display:flex;align-items:center;gap:10px;color:#9e3423;font-size:clamp(19px,1.65vw,24px)}
-.availability p{font-size:14px;margin-top:6px}
+.availability p{margin-top:12px}
+.install{font-size:16px;padding:.85em 1.55em;letter-spacing:.035em}
 .help{max-width:830px;padding-bottom:90px}
 .questions{text-align:left;margin:44px auto 55px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
@@ -229,7 +231,7 @@ footer nav{flex-wrap:wrap;justify-content:flex-start;gap:15px 36px;font-size:14p
  .hero-body{margin-left:6%}
  .hero h1{font-size:5.95vw}
  .hero p{font-size:1.85vw;letter-spacing:.02em}
- .actions{gap:20px}.primary{font-size:16px;padding:.85em 1.42em}
+ .actions{gap:20px}
  .more{font-size:14px;gap:6px}
  .scene img{object-position:60% 50%}
  .scene:after{background:linear-gradient(90deg,#fff8ebe0 0%,#fff8ebaf 32%,transparent 58%)}
@@ -257,7 +259,7 @@ footer nav{flex-wrap:wrap;justify-content:flex-start;gap:15px 36px;font-size:14p
  .hero h1 .twinkle{width:0;transform:translate(-.1em,.05em)}
  .hero p{font-size:clamp(14px,3.62vw,17px);letter-spacing:.035em;line-height:1.9}
  .actions{justify-content:center;margin-top:21px;gap:23px}
- .primary{font-size:16px;padding:.87em 1.55em .87em 1.3em}
+ .download img{height:48px}
  .wave{display:none}
  .tie{height:43px;margin-top:-8px;overflow:visible}
  .tie .chime{width:85px}
@@ -297,7 +299,7 @@ footer nav{flex-wrap:wrap;justify-content:flex-start;gap:15px 36px;font-size:14p
  .app-info{display:grid;grid-template-columns:auto auto;gap:21px 16px;justify-items:start;padding:47px 0;text-align:left}
  .app-info img{width:100px}.app-info h2{font-size:25px;margin-bottom:4px}
  .app-info p{font-size:13px}
- .availability{grid-column:1/-1;padding:18px 0 0;border:0;border-top:1px solid #d7b997;text-align:center}
+ .availability{grid-column:1/-1;justify-self:stretch;padding:18px 0 0;border:0;border-top:1px solid #d7b997;text-align:center}
  .availability strong{justify-content:center;font-size:18px}
  .availability p{max-width:none;font-size:12px}
  .questions{margin:28px 0 41px}
@@ -313,13 +315,15 @@ footer nav{flex-wrap:wrap;justify-content:flex-start;gap:15px 36px;font-size:14p
  .close{top:7px;right:7px;background:#29170dc4;width:40px;height:40px}
  .transport{padding-top:10px}
 }
-@media(max-width:365px){
+@media(max-width:385px){
  .brand{font-size:21px}.tools .store{font-size:12px}
  .hero-body{padding-top:0}.hero h1{font-size:37px}.hero p{font-size:13px}
- .actions{gap:14px}.primary{font-size:14px}.more{font-size:13px}
+ .actions{gap:16px}.download img{height:44px}.more{font-size:13px}
+ .tools .store{padding-inline:.8em}.tools .store .i{display:none}.bar{gap:6px}
  .switch button{font-size:14px}.switch{gap:6px}
  .tools{gap:6px}
- .app-info img{width:82px}.app-info{gap:16px 12px}
+ .app-info img{width:78px}.app-info{gap:16px 10px}
+ .app-info p{font-size:12.5px;letter-spacing:0}
  .transport h3{font-size:14px}
 }
 @media(max-height:480px) and (orientation:landscape){

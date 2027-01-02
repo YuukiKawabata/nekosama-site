@@ -36,7 +36,16 @@
   }
   audio.onended = silence;
   const bell = $('.chime');
+  const answer = $('.answer');
+  let joyTimer;
   bell.onclick = () => {
+    clearTimeout(joyTimer);
+    bell.classList.add('joy');
+    answer.textContent = 'よきかな！';
+    joyTimer = setTimeout(() => {
+      bell.classList.remove('joy');
+      answer.textContent = '';
+    }, 2300);
     silence();
     playing = bell;
     bell.classList.add('active');
@@ -79,6 +88,20 @@
       };
     });
   }
+  const samples = [
+    ['おやつを１分待たせたら、','神様の目が開きました。', ['15:00','14','よきかな！　満面の笑顔'], ['15:01','18','お供えはまだか？　じっと見つめるねこさま。']],
+    ['朝いちばんのごあいさつも、','眠る前のひと言も。', ['朝','01','朝じゃぞ'], ['夜','02','よき夢を']],
+    ['がんばったあの人と、','がんばった自分にも。', ['おつかれさま','04','よう頑張った'], ['ひと息','24','神もひと休み']]
+  ];
+  choose('.episodes', i => {
+    const [first, second, ...pair] = samples[i];
+    $('#episode').replaceChildren(first, document.createElement('br'), second);
+    $$('.pair figure').forEach((panel,j) => {
+      const [label, id, alt] = pair[j];
+      panel.querySelector('figcaption').textContent = label;
+      changePhoto(panel.querySelector('img'), 'sample-'+id, alt);
+    });
+  });
   const stories = [
     [$('#story h3').textContent, $('#story p').textContent, 'pat', $('.main-photo img').alt, 'nap', $('.inset img').alt, 'purr', '喉の音を聴く'],
     ['箱ひとつから、わが家に。','空っぽの部屋に、まずは段ボールをひとつ。さっきまでのぞき込んでいた子が、いつのまにか中に。壁や床、窓も好きな組み合わせにできます。','box-09','段ボールをのぞき込む猫','box-12','段ボールのふちから耳だけが見える猫','box0','はこねこの声を聴く'],
